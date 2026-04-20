@@ -1,0 +1,25 @@
+name: "AWS-Disaster-Recovery-Framework"
+version: "1.0.0"
+
+primary_region: "us-east-1"
+dr_region: "us-west-2"
+
+rds_instances:
+  - "prod-database-primary"
+
+s3_buckets:
+  - "prod-data-primary-us-east-1"
+  - "prod-data-replica-us-west-2"
+
+recovery_objectives:
+  rto_target_seconds: 300
+  rpo_target_minutes: 15
+
+backup:
+  retention_days: 30
+  snapshot_frequency_hours: 6
+  cross_region_replication: true
+
+monitoring:
+  health_check_interval_seconds: 60
+  alert_on_failure: true
